@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    database: OLIST_FINAL
+    schema: RAW
+    tables:
+      - name: customers
+      - name: orders
+        loaded_at_field: order_purchase_timestamp
+        freshness:
+          warn_after: {count: 2800, period: day}
+          error_after: {count: 2800, period: day}
+      - name: order_items
+      - name: payments
+      - name: products
